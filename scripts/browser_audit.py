@@ -1,4 +1,4 @@
-"""Optional local Edge smoke test. Run from the repository root."""
+"""Local browser validation on Edge or Chromium. Run from the repository root."""
 import argparse
 import time
 from pathlib import Path
@@ -6,11 +6,11 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 
-def check(port):
+def check(port,channel):
     folder = Path("data/browser_audit")
     folder.mkdir(exist_ok=True, parents=True)
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(channel="msedge",headless=True)
+        browser = pw.chromium.launch(channel=channel,headless=True)
         page = browser.new_page(viewport={"width":1366,"height":920})
         page.set_default_timeout(90000)
         start = time.perf_counter()
@@ -37,7 +37,9 @@ def check(port):
                 page.get_by_text("predictions matched",exact=False).wait_for()
             page.wait_for_timeout(600)
             print(i,name,round(time.perf_counter()-start,2),flush=True)
-            for j,button in enumerate(page.locator('[data-testid="stDownloadButton"] button').all()):
+            downloads = page.locator('[data-testid="stDownloadButton"] button').all()
+            assert len(downloads)==[1,0,1,1,1,0,1,0,2,6,0][i], name
+            for button in downloads:
                 with page.expect_download() as event:
                     button.click()
                 file=event.value
@@ -68,4 +70,6 @@ def check(port):
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--port",type=int,default=8501)
-    check(parser.parse_args().port)
+    parser.add_argument("--channel",choices=["msedge","chrome","chromium"],default="msedge")
+    args=parser.parse_args()
+    check(args.port,args.channel)
