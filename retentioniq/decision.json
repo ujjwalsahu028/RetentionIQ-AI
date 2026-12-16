@@ -1,0 +1,14 @@
+{
+  "budget_cents": 100000,
+  "months": 12,
+  "margin": 0.70,
+  "monthly_survival": 0.975,
+  "annual_discount": 0.08,
+  "campaigns": {
+    "loyalty": {"segment":"loyal","contact":25,"discount":100,"effect":0.20},
+    "discount": {"segment":"all","contact":25,"discount":200,"effect":0.35},
+    "support": {"segment":"service_issue","contact":150,"discount":0,"effect":0.30},
+    "payment": {"segment":"payment_risk","contact":15,"discount":0,"effect":0.15},
+    "engagement": {"segment":"low_engagement","contact":30,"discount":0,"effect":0.18}
+  }
+}

@@ -1,0 +1,17 @@
+.idea/
+.venv*/
+__pycache__/
+data/
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+*.pfx
+*.skops
+*.joblib
+*.pkl
+*.pyc
+.pytest_cache/
+*.sqlite*
