@@ -10,3 +10,5 @@ skops==0.13.0
 scipy==1.18.1
 streamlit==1.57.0
 plotly==6.4.0
+# Preserve response headers with Streamlit 1.57 media gzip middleware.
+starlette==1.7.0

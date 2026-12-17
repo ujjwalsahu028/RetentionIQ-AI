@@ -21,11 +21,12 @@ jobs:
       - name: Verify Streamlit startup, navigation and downloads
         run: |
           python -m pip install playwright==1.55.0
-          python -m streamlit run app.py --server.address 127.0.0.1 --server.headless true --server.port 8501 &
+          python -m streamlit run app.py --server.address 127.0.0.1 --server.headless true --server.port 8501 > "$RUNNER_TEMP/streamlit.log" 2>&1 &
           server=$!
-          trap 'kill "$server"' EXIT
+          trap 'kill "$server"; cat "$RUNNER_TEMP/streamlit.log"' EXIT
           curl --retry 12 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:8501/_stcore/health
           python scripts/browser_audit.py --channel chrome
+          if grep -q "Exception in ASGI application" "$RUNNER_TEMP/streamlit.log"; then exit 1; fi
       - name: Rebuild full synthetic release
         run: |
           python -m pip install -r requirements-xgb.txt
